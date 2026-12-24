@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MDM 簽名是什麼？和一般超級簽差在哪：港台與海外華人團隊的選型筆記</title>
+<meta name="description" content="MDM 簽名是什麼、使用者安裝時會看到什麼，以及 MDM 簽名和一般超級簽在簽名方式、安裝步驟與適用場景上的差別。">
+<style>body{font-family:-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;max-width:760px;margin:40px auto;padding:0 20px;line-height:1.8;color:#222}table{border-collapse:collapse;width:100%}th,td{border:1px solid #ddd;padding:8px}th{background:#f5f5f5}blockquote{border-left:4px solid #ccc;margin:0;padding-left:16px;color:#555}a{color:#0a58ca}</style>
+</head>
+<body>
+<h1>MDM 簽名是什麼？和一般超級簽差在哪</h1>
+<p>不少港澳台與東南亞華語團隊在找 iOS 免上架分發方案時，會同時看到「超級簽」「企業簽」「MDM 簽」「TF 上架」幾個名詞。這篇只聊其中的 <strong>MDM 簽名</strong>：它是怎麼運作的、使用者會看到什麼、什麼情況值得考慮。</p>
+<blockquote>
+<p>本文討論的是團隊內測、內部應用的分發。請使用有權分發、來源合法的安裝包；任何簽名方案都受蘋果側策略影響，沒有服務商能保證永不掉簽。</p>
+</blockquote>
+<h2>一、MDM 是什麼</h2>
+<p>MDM 是 Mobile Device Management（行動裝置管理）的縮寫，是蘋果提供的一套裝置管理協議。MDM 超級簽，可以理解為在「按裝置簽名」的基礎上，再引導使用者安裝一份<strong>裝置管理描述檔</strong>，用它來完成裝置登記與應用分發。</p>
+<p>因為多了這一步，這類方案可以做到：</p>
+<ul>
+<li>自訂的<strong>安裝引導頁</strong>，把步驟寫清楚，降低中途放棄的人數；</li>
+<li><strong>更新推送</strong>，不必每次都讓使用者重新手動安裝；</li>
+<li>配合防閃退與靜默更新等能力（具體以服務商說明為準）。</li>
+</ul>
+<h2>二、使用者會看到什麼</h2>
+<p>安裝前，使用者會看到描述檔的說明畫面。這是無法省略的環節，所以建議在下載頁用白話文寫清楚「這個描述檔是做什麼用的」，讓使用者知情後再安裝，既尊重使用者，也能減少客服詢問。</p>
+<p>比起企業簽，MDM 簽名會<strong>多一步</strong>：使用者需要安裝裝置管理描述檔。引導頁寫得越清楚，這一步越不容易卡住。如果你的使用者不願意安裝描述檔，可以改用一般超級簽、企業簽，或評估 TestFlight。</p>
+<h2>三、MDM 簽名和一般超級簽的差別</h2>
+<table>
+<thead>
+<tr>
+<th>比較項</th>
+<th>一般超級簽</th>
+<th>MDM 超級簽</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>簽名方式</td>
+<td>依裝置 UDID 簽名</td>
+<td>依裝置簽名，另加裝置管理描述檔</td>
+</tr>
+<tr>
+<td>安裝步驟</td>
+<td>取得 UDID 後安裝</td>
+<td>多一步安裝描述檔</td>
+</tr>
+<tr>
+<td>引導頁、更新推送</td>
+<td>依服務商而定</td>
+<td>常見可自訂引導頁與更新推送</td>
+</tr>
+<tr>
+<td>適合</td>
+<td>內測、精準控量</td>
+<td>高留存、需要更新推送的場景</td>
+</tr>
+</tbody>
+</table>
+<p>要特別澄清一個常見迷思：<strong>MDM 不一定比一般超級簽更穩。</strong> 它可能改善安裝體驗，但如果開發者帳號出狀況，或同一個帳號池裡有別人的應用違規而連坐，兩種方案都會受影響。選型時，更該看的是帳號池是否獨立隔離、補簽怎麼處理。</p>
+<h2>四、什麼情況值得考慮 MDM</h2>
+<ul>
+<li>大流量、精準投放，同時又要求留存的 App；</li>
+<li>需要降低使用者手動更新成本的場景；</li>
+<li>希望用自訂引導頁來提高安裝完成率。</li>
+</ul>
+<p>反過來，如果只是少量設備、短期測試，一般超級簽通常已經夠用。</p>
+<h2>五、委託服務商前的三個問題</h2>
+<ol>
+<li>帳號池是獨立隔離，還是大家共用？</li>
+<li>掉簽後補簽的範圍與時效，是否有書面約定？</li>
+<li>能不能先小量試用，再決定是否放量？</li>
+</ol>
+<p>想看 MDM 簽名的完整說明（簡體），可以參考：<a href="https://signikun.com/mdm/">MDM 簽名（MDM 超級簽）說明頁</a>；偏好繁體閱讀的話，這裡有一頁入門：<a href="https://signikun.com/zh-hant-super/">繁體版蘋果超級簽入門</a>。</p>
+<p>—— 作者隸屬 <a href="https://signikun.com/">將軍蘋果簽名</a>（簡體品牌名：将军苹果签名）團隊，官方 Telegram 客服 @fkme800，官方頻道 t.me/benbenqianming。</p>
+</body>
+</html>
