@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://huatihui996.github.io/sitemap.xml
