@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://huatihui996.github.io/app-store-4-3-notes/">
+<title>App Store 4.3 / 2.1 審核被拒的雙線過渡實務筆記（港台與出海團隊）</title>
+<meta name="description" content="iOS App 送審遇到 App Store Guideline 4.3（設計重複）或 2.1 退件時，如何安排 TestFlight、超級簽與企業簽雙線過渡，不中斷既有用戶與內測節奏。">
+<style>body{font-family:-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;max-width:780px;margin:40px auto;padding:0 20px;line-height:1.85;color:#1f2937}h1{font-size:1.8rem;line-height:1.35;color:#111827}h2{font-size:1.3rem;margin-top:2rem;color:#111827}table{border-collapse:collapse;width:100%;margin:1rem 0}th,td{border:1px solid #d1d5db;padding:10px;text-align:left}th{background:#f3f4f6}blockquote{border-left:4px solid #2563eb;background:#f8fafc;margin:1rem 0;padding:12px 16px;color:#374151}code{background:#f3f4f6;padding:2px 6px;border-radius:4px;font-size:0.92em}a{color:#0a58ca;text-decoration:none}a:hover{text-decoration:underline}.nav{font-size:0.92rem;margin-bottom:1.5rem;padding-bottom:0.75rem;border-bottom:1px solid #e5e7eb}.card{border:1px solid #e5e7eb;border-radius:10px;padding:16px 20px;margin:14px 0;background:#fff}.card h2{margin:0 0 6px;font-size:1.18rem}.card p{margin:0;color:#4b5563;font-size:0.96rem}.meta{color:#6b7280;font-size:0.9rem}.foot{margin-top:2.5rem;padding-top:1rem;border-top:1px solid #e5e7eb;font-size:0.92rem;color:#4b5563}</style>
+</head>
+<body>
+<div class="nav"><a href="/">← 返回 iOS 分發選型筆記首頁</a></div>
+<h1>App Store 4.3 / 2.1 審核被拒的雙線過渡實務筆記</h1>
+<p class="meta">適用對象：產品改版上線中遇到 App Store 審核退件（Guideline 4.3 / 2.1 / 4.2），需要在整改重提期間維持內測或既有使用者安裝的港台與出海團隊。</p>
+<blockquote>
+<p>提醒：免上架分發方案適合用於審核過渡、內部測試與受控發行；若目標是公開面向一般消費者的長期上架，仍應同步整改原始碼與功能差異，持續推進 App Store 正式審核。</p>
+</blockquote>
+
+<h2>一、為什麼 4.3 與 2.1 容易拖慢產品節奏</h2>
+<ul>
+  <li><strong>Guideline 4.3（Spam / 設計重複）</strong>：常見於多套品牌換皮、SaaS 客製版、或與既有產品結構高度相似的 App，通常需要調整 UI 層級、差異化功能並重新排期審核，週期往往拉長到 2～6 週。</li>
+  <li><strong>Guideline 2.1（App Completeness / 大禮包調查）</strong>：一旦觸發人工深度審查或要求補充測試帳號與錄影說明，審核時間容易從 24 小時拉長至 1～3 週以上。</li>
+</ul>
+
+<h2>二、審核過渡期的四種分發路線對照</h2>
+<table>
+<thead>
+<tr>
+  <th>過渡方案</th>
+  <th>是否需過蘋果審核</th>
+  <th>單批容量與有效期</th>
+  <th>最適合的過渡情境</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>TestFlight 外測</strong></td>
+  <td>需通過 Beta 審核（較正式版寬鬆）</td>
+  <td>單連結最高 10,000 人，每版 90 天</td>
+  <td>功能合規、希望走蘋果官方通路先收核心測試用戶</td>
+</tr>
+<tr>
+  <td><strong>iOS 超級簽（V2 / V3）</strong></td>
+  <td>免上架審核，按裝置 UDID 簽發</td>
+  <td>按裝機台數計費，換機需重新佔用名額</td>
+  <td>精準控量、重視留存、不能接受群體掉簽的商業過渡</td>
+</tr>
+<tr>
+  <td><strong>蘋果企業簽名</strong></td>
+  <td>免上架審核，免收集 UDID</td>
+  <td>不限台數，依共享／獨享等級控管風險</td>
+  <td>短週期快速鋪量、內部員工部署或活動短期使用</td>
+</tr>
+<tr>
+  <td><strong>WebClip / PWA 桌面書籤</strong></td>
+  <td>免審核、不會掉簽</td>
+  <td>不限台數，但僅為網頁封裝</td>
+  <td>純資訊展示或 H5 流程，不依賴原生推送與系統 API</td>
+</tr>
+</tbody>
+</table>
+
+<h2>三、實務建議：雙線並行降低風險</h2>
+<ol>
+  <li><strong>主線持續整改提審</strong>：依據退件信逐項修改元數據、介面與差異化功能，並準備完整英文操作錄影。</li>
+  <li><strong>備線維持核心用戶安裝</strong>：若測試規模在數百至數千台且重視穩定性，可優先評估 <a href="https://signikun.com/zh-hant/super-sign/">iOS 超級簽（繁體說明）</a> 或 <a href="https://signikun.com/zh-hant/tf/">TestFlight 外測通道</a>；若屬於企業內部大量裝機，可評估獨立控管的 <a href="https://signikun.com/zh-hant/enterprise/">蘋果企業簽名方案</a>。</li>
+  <li><strong>保留資料一致性</strong>：無論切換哪種過渡簽名，務必在出包前先統一規劃好 Bundle ID 與雲端帳號同步機制，避免後續換包時本地資料無法銜接。</li>
+</ol>
+
+<p>完整對照表與 4.3 過渡決策樹可參考：<a href="https://signikun.com/app-store-rejected/">App Store 審核被拒（4.3 / 2.1）替代分發完整指南</a>。</p>
+
+<div class="foot">
+  維護團隊：<a href="https://signikun.com/">將軍蘋果簽名（Signikun）</a> · 相關工具：<a href="https://signikun.com/tools/ipa-parser/">IPA 線上解析</a> · Telegram @fkme800
+</div>
+</body>
+</html>
