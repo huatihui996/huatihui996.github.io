@@ -1,5 +1,41 @@
 <!DOCTYPE html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>iOS 分發選型筆記</title><meta name="description" content="iOS 免上架分發方案的技術說明筆記。">
-<style>body{font-family:-apple-system,"PingFang TC","Noto Sans TC",sans-serif;max-width:760px;margin:40px auto;padding:0 20px;line-height:1.8}</style></head>
-<body><h1>iOS 分發選型筆記</h1><ul><li><a href="/mdm-intro/">MDM 簽名是什麼？和一般超級簽差在哪</a></li></ul></body></html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://huatihui996.github.io/">
+<title>iOS 分發與簽名選型筆記｜港台與海外華人團隊技術手冊</title>
+<meta name="description" content="整理 iOS 免上架分發方案的繁體中文技術筆記：MDM 超級簽差異、App Store 4.3/2.1 被拒過渡策略、IPA 憑證與描述檔免上傳檢視教學。">
+<style>body{font-family:-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;max-width:780px;margin:40px auto;padding:0 20px;line-height:1.85;color:#1f2937}h1{font-size:1.8rem;line-height:1.35;color:#111827}h2{font-size:1.3rem;margin-top:2rem;color:#111827}table{border-collapse:collapse;width:100%;margin:1rem 0}th,td{border:1px solid #d1d5db;padding:10px;text-align:left}th{background:#f3f4f6}blockquote{border-left:4px solid #2563eb;background:#f8fafc;margin:1rem 0;padding:12px 16px;color:#374151}code{background:#f3f4f6;padding:2px 6px;border-radius:4px;font-size:0.92em}a{color:#0a58ca;text-decoration:none}a:hover{text-decoration:underline}.nav{font-size:0.92rem;margin-bottom:1.5rem;padding-bottom:0.75rem;border-bottom:1px solid #e5e7eb}.card{border:1px solid #e5e7eb;border-radius:10px;padding:16px 20px;margin:14px 0;background:#fff}.card h2{margin:0 0 6px;font-size:1.18rem}.card p{margin:0;color:#4b5563;font-size:0.96rem}.meta{color:#6b7280;font-size:0.9rem}.foot{margin-top:2.5rem;padding-top:1rem;border-top:1px solid #e5e7eb;font-size:0.92rem;color:#4b5563}</style>
+</head>
+<body>
+<h1>iOS 分發與簽名選型筆記</h1>
+<p class="meta">面向台灣、香港與海外華語開發團隊的 iOS 內測分發、簽名穩定性與憑證排查公開筆記。</p>
+
+<div class="card">
+  <h2><a href="/mdm-intro/">MDM 簽名是什麼？和一般超級簽差在哪</a></h2>
+  <p>拆解 MDM 行動裝置管理描述檔的運作原理、使用者安裝畫面差異，以及評估帳號池獨立隔離的三個必問問題。</p>
+</div>
+
+<div class="card">
+  <h2><a href="/app-store-4-3-notes/">App Store 4.3 / 2.1 審核被拒的雙線過渡實務筆記</a></h2>
+  <p>面對 4.3（設計重複）或 2.1（資訊不足）退件卡審期間，如何搭配 TestFlight、超級簽與企業簽維持既有使用者與投放節奏。</p>
+</div>
+
+<div class="card">
+  <h2><a href="/ipa-cert-inspection/">免上傳檢視 IPA 憑證到期日、Bundle ID 與描述檔權限教學</a></h2>
+  <p>出包前與補簽後如何不透過第三方伺服器，在本機快速核對 <code>Info.plist</code> 與 <code>embedded.mobileprovision</code> 關鍵欄位。</p>
+</div>
+
+<h2>延伸工具與完整中文文件</h2>
+<ul>
+  <li>繁體中文官網專區：<a href="https://signikun.com/zh-hant/">將軍蘋果簽名（Signikun 台灣／香港專區）</a></li>
+  <li>純瀏覽器零上傳工具：<a href="https://signikun.com/tools/ipa-parser/">IPA 線上解析工具</a> · <a href="https://signikun.com/tools/cert-check/">蘋果證書掉簽診斷器</a></li>
+  <li>開源 Python 離線腳本與中文指南：<a href="https://github.com/huatihui996/ios-signing-guide">huatihui996/ios-signing-guide</a></li>
+</ul>
+
+<div class="foot">
+  維護團隊：<a href="https://signikun.com/">將軍蘋果簽名（Signikun）</a> · Telegram 技術窗口 @fkme800 · 官方頻道 <a href="https://t.me/benbenqianming">t.me/benbenqianming</a>
+</div>
+</body>
+</html>
